@@ -75,14 +75,7 @@ mv bigcorpus.en-is.tok.low.is bigcorpus.en-is.clean.is
 And then, build the probabilistic dictionaries:
 
 ```
-mosesdecoder/scripts/training/train-model.perl --alignment grow-diag-final-and --root-dir /your/working/directory  --corpus bigcorpus.en-is.clean  -f en -e is --mgiza -mgiza-cpus=16 --parallel --first-step 1 --last-step 4 --external-bin-dir /your/path/here/mgiza/mgizapp/bin/
-```
-
-Change column orders to match Bicleaner required format:
-
-```
-cd model
-awk '{print $2" " $1" " $3}' lex.e2f > lex.e2f_2 && mv lex.e2f_2 lex.e2f && awk '{print $2" " $1" " $3}' lex.f2e > lex.f2e_2 && mv lex.f2e_2 lex.f2e
+mosesdecoder/scripts/training/train-model.perl --alignment grow-diag-final-and --root-dir /your/working/directory  --corpus bigcorpus.en-is.clean -e en  -f is --mgiza -mgiza-cpus=16 --parallel --first-step 1 --last-step 4 --external-bin-dir /your/path/here/mgiza/mgizapp/bin/
 ```
 
 Your probabilistic dictionaries should contain this kind of entries:
@@ -113,17 +106,11 @@ gzip lex.f2e -c > dict-is.gz
 ```
 and you'll have the required two probabilistic dictionaries fully compatible with Bicleaner, but we recommend to prune them to remove very uncommon dictionary entries (for example, those whose probability is less than 10  times lower than the maximum one).
 
-(TODO: link to "bicleaner-merge-dictionaries.py" snippet. Or release as an util, or in my github. But even if we don't use the merging thing, is quite useful for pruning. )
 
 ```
-calc_freqs() {
-tr " " "\n" <$1 | grep -v "^$" | LC_ALL=POSIX sort |uniq -c |LC_ALL=POSIX sort -nr >$1.freq
-}
-export -f calc_freqs
-parallel --no-notice calc_freqs ::: $(find . -type f -name "*.clean.??")
 
-python3.7 bicleaner-merge-dictionaries.py inputfile.en dict-en.gz -s 100 --stopwords swords.en -n 10 -g -f 1
-python3.7 bicleaner-merge-dictionaries.py inputfile.is dict-is.gz -s 100 --stopwords swords.is -n 10 -g -f 1
+python3.7 bicleaner/utils/dict_pruner.py lex.e2f dict-en.gz -n 10 -g 
+python3.7 bicleaner/utils/dict_pruner.py lex.f2e dict-is.gz -n 10 -g 
 ```
 
 ## Training corpus
@@ -160,19 +147,8 @@ If you have examples of noisy (monolingual) corpora for source and target, you c
 If not, we noticed that building synthetic noise from the training corpus will provide quite good results when used to build the character language model.
 
 ```
-cat train.en-is | cut -f1 | python3.6 shuffle.py - > noisy.en-is.en
-cat train.en-is | cut -f2 | python3.6 shuffle.py - > noisy.en-is.is
-```
-
-With `shuffle.py` being as naive as: 
-
-```
-import random
-import sys
-
-for i in sys.stdin:
-   s = i.strip()
-   print(''.join(random.sample(s,len(s))))
+cat train.en-is | cut -f1 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is.en
+cat train.en-is | cut -f2 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is.is
 ```
 
 # Train Bicleaner:
