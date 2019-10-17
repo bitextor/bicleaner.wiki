@@ -27,7 +27,7 @@ If you alrady have all the ingredients (training corpus, noisy corpora, dictiona
 
 Good news: You can build everything needed to train Bicleaner from a single parallel corpus.
 
-* If you don't have a corpus large enough to build probabilistic dictionaries (a few million lines), you can download smaller corpus from Opus (TODO: link here) and `cat` them to get a larger one. 
+* If you don't have a corpus large enough to build probabilistic dictionaries (a few million lines), you can download smaller corpus from [Opus](http://opus.nlpl.eu/) and `cat` them to get a larger one. 
 
 * If you have TMXs, you can convert them to plain text by using `tmxt`:
 
@@ -45,7 +45,7 @@ moses/tokenizer/detokenizer.perl -l is < smallcorpus.en-is.is > smallcorpus.en-i
 paste smallcorpus.en-is.is  smallcorpus.en-is.detok.is > smallcorpus.en-is
 ```
 
-* If you do not have enough sentences in your source or target languages, you can try translating from another language by using Apertium (TODO: link here). For example, if you want to translate a english-swedish corpus for english-icelandic:
+* If you do not have enough sentences in your source or target languages, you can try translating from another language by using [Apertium](https://github.com/apertium). For example, if you want to translate a english-swedish corpus for english-icelandic:
 
 ```
 cut -f1 corpus.en-sv > corpus.en-sv.en
@@ -84,10 +84,34 @@ Change column orders to match Bicleaner required format:
 cd model
 awk '{print $2" " $1" " $3}' lex.e2f > lex.e2f_2 && mv lex.e2f_2 lex.e2f && awk '{print $2" " $1" " $3}' lex.f2e > lex.f2e_2 && mv lex.f2e_2 lex.f2e
 ```
-TODO: Probably add an example of probdicts here
 
-At this point, you have the required two probabilistic dictionaries fully compatible with Bicleaner, but we recommend to prune them to remove very uncommon dictionary entries (for example, those whose probability is less than 10  times lower than the maximum one).
-(TODO: check: can we use lex.e2f or must be gzipped?)
+Your probabilistic dictionaries should contain this kind of entries:
+
+* lex.e2f: 
+Probability of an english word translating into a given icelandic word. In this example, `rediscover` can be translated as `enduruppgötva` or `verðskuldið` with the same probability (`0.5`)
+```
+...
+enduruppgötva rediscover 0.5000000
+verðskuldið rediscover 0.5000000
+...
+```
+
+* lex.f2e:
+Probability of an icelandic word translating into a given english word. In this example, `rediscover` can be the translation of `enduruppgötva` with a `0.33` probability, or the translation of `verðskuldið` with a probability of `0.12`.
+```
+...
+rediscover enduruppgötva 0.3333333
+rediscover verðskuldið 0.1250000
+...
+```
+
+At this point, you just need to gzip your dictionaries:
+
+```
+gzip lex.e2f -c > dict-en.gz
+gzip lex.f2e -c > dict-is.gz
+```
+and you'll have the required two probabilistic dictionaries fully compatible with Bicleaner, but we recommend to prune them to remove very uncommon dictionary entries (for example, those whose probability is less than 10  times lower than the maximum one).
 
 (TODO: link to "bicleaner-merge-dictionaries.py" snippet. Or release as an util, or in my github. But even if we don't use the merging thing, is quite useful for pruning. )
 
