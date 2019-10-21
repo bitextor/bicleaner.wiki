@@ -33,6 +33,7 @@ If after reading this guide you are still having questions or needing clarificat
 Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 
 ## What you will need
+
 * A probabilistic dictionary for English->Icelandic (is_word en_word prob)
 * A probabilistic dictionary for Icelandic->English (en_word is_word prob)
 * A training corpus (ideally, around 100K of very clean en-is parallel sentences)
@@ -45,7 +46,7 @@ Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 * A character model for Icelandic
 * A yaml file with metadata
 
-If you alrady have all the ingredients (training corpus, noisy corpora, dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry:  below we'll show you how to get them all.
+If you already have all the ingredients (training corpus, noisy corpora, dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry: below we'll show you how to get them all.
 
 # Data preparation
 
