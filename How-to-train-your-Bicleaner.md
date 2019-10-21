@@ -1,5 +1,3 @@
-# WIP
-
 In this article we'll develop an example to illustrate the recommended way to train Bicleaner from scratch. 
 Of course you can follow your own way, but let us unveil our secrets on Bicleaner training 
 (trust us, we have done this a zillion times before)
