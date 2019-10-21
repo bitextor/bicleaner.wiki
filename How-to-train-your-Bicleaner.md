@@ -30,19 +30,19 @@ Of course you can follow your own way, but let us unveil our secrets on Bicleane
 
 If after reading this guide you are still having questions or needing clarification, please don't hesitate to open a new [issue](https://github.com/bitextor/bicleaner/issues).
 
-Let's assume you'd like to train a Bicleaner for english-icelandic (en-is)
+Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 
 ## What you will need
-* A probabilistic dictionary for english->icelandic (is_word en_word prob)
-* A probabilistic dictionary for icelandic->english (en_word is_word prob)
+* A probabilistic dictionary for English->Icelandic (is_word en_word prob)
+* A probabilistic dictionary for Icelandic->English (en_word is_word prob)
 * A training corpus (ideally, around 100K of very clean en-is parallel sentences)
-* A noisy corpus for english
-* A noisy corpus for icelandic
+* A noisy corpus for English
+* A noisy corpus for Icelandic
 
 ## What you will get
-* A english-icelandic classifier
-* A character model for english
-* A character model for icelandic
+* A English-Icelandic classifier
+* A character model for English
+* A character model for Icelandic
 * A yaml file with metadata
 
 If you alrady have all the ingredients (training corpus, noisy corpora, dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry:  below we'll show you how to get them all.
@@ -71,7 +71,7 @@ moses/tokenizer/detokenizer.perl -l is < smallcorpus.en-is.is > smallcorpus.en-i
 paste smallcorpus.en-is.is  smallcorpus.en-is.detok.is > smallcorpus.en-is
 ```
 
-* If you do not have enough sentences in your source or target languages, you can try translating from another language by using [Apertium](https://github.com/apertium). For example, if you want to translate a english-swedish corpus for english-icelandic:
+* If you do not have enough sentences in your source or target languages, you can try translating from another language by using [Apertium](https://github.com/apertium). For example, if you want to translate a English-Swedish corpus for English-Icelandic:
 
 ```
 cut -f1 corpus.en-sv > corpus.en-sv.en
@@ -107,7 +107,7 @@ mosesdecoder/scripts/training/train-model.perl --alignment grow-diag-final-and -
 Your probabilistic dictionaries should contain this kind of entries:
 
 * lex.e2f: 
-Probability of an english word translating into a given icelandic word. In this example, `rediscover` can be translated as `enduruppgötva` or `verðskuldið` with the same probability (`0.5`)
+Probability of an English word translating into a given Icelandic word. In this example, `rediscover` can be translated as `enduruppgötva` or `verðskuldið` with the same probability (`0.5`)
 ```
 ...
 enduruppgötva rediscover 0.5000000
@@ -152,7 +152,7 @@ Then, apply the hardrules:
 python3.7 bicleaner/bicleaner/bicleaner_hardrules.py corpus.en-is.bifixed corpus.en-is.annotated -s en -t is --scol 1 --tcol 2 --annotated_output
 ```
 
-If any of your source or target languages is easily mistaked with other similar languages (for example, norwegian and danish, galician and portuguese...), you may need to use the `--disable_lang_ident` when running Hardrules. You can detect if this is happening by running:
+If any of your source or target languages is easily mistaken with other similar languages (for example, Norwegian and Danish, Galician and Portuguese...), you may need to use the `--disable_lang_ident` when running Hardrules. You can detect if this is happening by running:
 
 ```
 cat corpus.en-is.annotated | awk -F'\t' '{print $4}' | sort | uniq -c | sort -nr
@@ -196,7 +196,7 @@ trainingcorpus.en-is
 ```
 Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#parameters-1) all the available options and choose those that are the most useful for you.
 
-**Tip**: If you plan to distribute your 'language pack', you'll want to modify `en-is.yaml` to use  relative paths instead of absolute.
+**Tip**: If you plan to distribute your 'language pack', you'll want to modify `en-is.yaml` to use relative paths instead of absolute.
 
 #  Bicleaning a corpus:
 At this point, you probably want to try your freshly trained Bicleaner to clean an actual corpus. Just run:
