@@ -4,7 +4,7 @@
 * [Intro](#intro)
   * [What you will need](#what-you-will-need)
   * [What you will get](#what-you-will-get)
-* [Getting data](#getting-data)
+* [ Data preparation](#data-preparation)
   * [Starting point: a parallel corpus](#starting-point-a-parallel-corpus)
   * [Probabilistic dictionaries](#probabilistic-dictionaries)
   * [Training corpus](#training-corpus)
