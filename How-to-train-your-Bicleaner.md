@@ -98,7 +98,7 @@ rediscover verðskuldið 0.1250000
 ...
 ```
 
-At this point, you just need to gzip your dictionaries:
+At this point, you could just gzip your dictionaries:
 
 ```
 gzip lex.e2f -c > dict-en.gz
@@ -108,7 +108,6 @@ and you'll have the required two probabilistic dictionaries fully compatible wit
 
 
 ```
-
 python3.7 bicleaner/utils/dict_pruner.py lex.e2f dict-en.gz -n 10 -g 
 python3.7 bicleaner/utils/dict_pruner.py lex.f2e dict-is.gz -n 10 -g 
 ```
@@ -135,7 +134,7 @@ cat corpus.en-is.annotated | awk -F'\t' '{print $4}' | sort | uniq -c | sort -nr
 
 If language-related annotations are high (`c_different_language`,  `c_reliable_long_language(right, targetlang)`and/or `c_reliable_long_language(left, sourcelang)`): you are probably experiencing this issue (so you _really want_ to use the `--disable_lang_ident` flag)
 
-Once you have an annotated version of your corpus, you can get the cleaner parallel sentences and use these as a training corpus (100K is a good number):
+Once you have an annotated version of your corpus, you can get the cleaner parallel sentences and use these as a training corpus (100K sentences is a good number):
 
 ```
 cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train.en-is
@@ -169,32 +168,48 @@ trainingcorpus.en-is
 --lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is
 --lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is
 ```
-Remember to check in the Readme (TODO: link here) all the available options and choose those that are the most useful for you.
-
-**Tip**: As for the Hardrules, if your languages are easily confused with other languages, you'll want to use the `--disable_lang_ident`  
-(TODO: And we probably want to implement that flag as well xD)
+Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#parameters-1) all the available options and choose those that are the most useful for you.
 
 **Tip**: If you plan to distribute your 'language pack', you'll want to modify `en-is.yaml` to use  relative paths instead of absolute.
 
 #  Bicleaning a corpus:
-At this point, you probably want to try your freshly trained Bicleaner on a real corpus. Just run:
+At this point, you probably want to try your freshly trained Bicleaner to clean an actual corpus. Just run:
 
 ```
 python3.7 bicleaner/bicleaner/bicleaner_classifier_full.py testcorpus.en-is testcorpus.en-is.classified en-is.yaml --scol 1 --tcol 2
 ```
 
-TODO: Add something here about scores and hardrules
+After running Bicleaner, you'll have a new file (`testcorpus.en-is.classified`), having the same content as the input file (`testcorpus.en-is`) plus an extra column. This new column contains the scores given by the classifier to each pair of parallel sentences. If the score is `0`, it means that the sentence was discarded by the Hardrules filter or the language model. If the score is above 0, it means that it made it to the classifier, and the closer to 1 the better is the  sentence. For most languages (and distributed language packs), we consider a sentence to be very likely a good sentence when its score is above `0.7` .
 
 # Software
 
 ## Bicleaner
-TODO: Write something here
+[Bicleaner ](https://github.com/bitextor/bicleaner/) is a tool in Python that aims at detecting noisy sentence pairs in a parallel corpus. It indicates the likelihood of a pair of sentences being mutual translations (with a value near to 1) or not (with a value near to 0). Sentence pairs considered very noisy are scored with 0.
+
+### Installation
+Bicleaner works with Python3.6+ and can be installed with `pip`:
 ```
-TODO: How to install Bicleaner here
+python3.6 -m pip install bicleaner
+```
+You can also download it from github :
+```
+git clone https://github.com/bitextor/bicleaner
+cd bicleaner
+python3.6 -m pip install -r requirements 
+```
+It also requires [KenLM](https://github.com/kpu/kenlm) with support for 7-gram language models:
+```
+git clone https://github.com/kpu/kenlm
+cd kenlm
+python3.6 -m pip install . --install-option="--max_order 7"
+cd build
+cmake .. -DKENLM_MAX_ORDER=7 -DCMAKE_INSTALL_PREFIX:PATH=/your/prefix/path
+make -j all install
 ```
 
 ## Mgiza 
-TODO: required for blablabla
+[Mgiza](https://github.com/moses-smt/mgiza)  is a word alignment tool, that we use to build probabilistic dictionaries.
+ ### Installation
 ```
 git clone https://github.com/moses-smt/mgiza.git
 cd mgiza/mgizapp
@@ -205,7 +220,9 @@ export PATH=$PATH:/your/path/here/mgiza/mgizapp/bin
 ```
 
 ## Moses
-TODO: required for blablabla
+[Moses](https://github.com/moses-smt/mosesdecoder) is a statistical machine translation system. We use it for tokenization and (together with Mgiza) for probabilistic dictionary building.
+ ### Installation
+
 ```
 git clone https://github.com/moses-smt/mosesdecoder.git
 cd mosesdecoder
@@ -214,7 +231,10 @@ cp /your/path/here/mgiza/experimental/alignment-enabled/MGIZA/scripts/merge_alig
 ```
 
 ## KenLM 
-TODO: required for blablabla
+
+We use [KenLM](https://github.com/kpu/kenlm) to build the character language models needed in Bicleaner.
+### Installation
+
 ```
 git clone https://github.com/kpu/kenlm
 cd kenlm
@@ -225,22 +245,33 @@ make -j all install
 ```
 
 ## tmxt
-TODO: Useful for this and that.
+[tmxt](https://github.com/sortiz/tmxt) is a tool that extract plain text parallel corpora from TMX files.
+### Installation
 ```
 git clone http://github.com/sortiz/tmxt
+python3 -m pip install -r tmxt/requirements.txt
 ```
-TODO: explain tmxplore and tmxt
+Two tools are available: `tmxplore.py` (that determines the language codes available inside a TMX file) and  `tmxt.py`, that transforms the TMX to a tab-separated text file.
 
 ## Apertium
-TODO: Useful for this and that.
+[Apertium](https://github.com/apertium) is a platform for developing rule-based machine translation systems.  It can be useful to translate to a given language when you do  not have enough parallel text.
+###Installation
+In Ubuntu and other Debian-like operating systems:
 ```
-TODO:Apertium installation here
-TODO:Apertium language packs installation here
+wget http://apertium.projectjj.com/apt/install-nightly.sh
+sudo bash install-nightly.sh
+sudo apt-get update
+sudo apt-get install apertium-LANGUAGE-PAIR
 ```
+(choose your apropiate `apertium-LANGUAGE-PAIR` from the list under  `apt search apertium`)
+
+For other systems, please read Apertium [documentation](http://wiki.apertium.org/wiki/Installation).
 
 ## Bifixer
-TODO: Useful for this and that
+[Bifixer](https://github.com/bitextor/bifixer/) is a tool that fixes bitexts and tags near-duplicates for removal. It's useful to fix errors in our training corpus.
+###Installation
 ```
-TODO: Bifixer installation here
+git clone https://github.com/bitextor/bifixer.git
+python3.7 -m pip install -r bifixer/requirements.txt
 ```
  
