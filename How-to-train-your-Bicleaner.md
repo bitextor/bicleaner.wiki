@@ -1,6 +1,34 @@
+# How to train your Bicleaner
+## Content
+<!--ToC-->
+* [Intro](#intro)
+  * [What you will need](#what-you-will-need)
+  * [What you will get](#what-you-will-get)
+* [Getting data](#getting-data)
+  * [Starting point: a parallel corpus](#starting-point-a-parallel-corpus)
+  * [Probabilistic dictionaries](#probabilistic-dictionaries)
+  * [Training corpus](#training-corpus)
+  * [Noisy corpora](#noisy-corpora)
+* [Train Bicleaner](#train-bicleaner)
+* [Bicleaning a corpus](#bicleaning-a-corpus)
+* [Software](#software)
+  * [Bicleaner](#bicleaner)
+  * [Mgiza](#mgiza)
+  * [Moses](#moses)
+  * [KenLM](#kenlm)
+  * [tmxt](#tmxt)
+  * [Apertium](#apertium)
+  * [Bifixer](#bifixer)
+
+<!--/ToC-->
+
+# Intro
+
 In this article we'll develop an example to illustrate the recommended way to train Bicleaner from scratch. 
 Of course you can follow your own way, but let us unveil our secrets on Bicleaner training 
-(trust us, we have done this a zillion times before)
+(trust us, we have done this a zillion times before).
+
+If after reading this guide you are still having questions or needing clarification, please don't hesitate to open a new [issue](https://github.com/bitextor/bicleaner/issues).
 
 Let's assume you'd like to train a Bicleaner for english-icelandic (en-is)
 
@@ -70,7 +98,7 @@ mv bigcorpus.en-is.tok.low.en bigcorpus.en-is.clean.en
 mv bigcorpus.en-is.tok.low.is bigcorpus.en-is.clean.is
 ```
 
-And then, build the probabilistic dictionaries:
+And then, build the probabilistic dictionaries
 
 ```
 mosesdecoder/scripts/training/train-model.perl --alignment grow-diag-final-and --root-dir /your/working/directory  --corpus bigcorpus.en-is.clean -e en  -f is --mgiza -mgiza-cpus=16 --parallel --first-step 1 --last-step 4 --external-bin-dir /your/path/here/mgiza/mgizapp/bin/
@@ -148,7 +176,7 @@ cat train.en-is | cut -f1 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is
 cat train.en-is | cut -f2 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is.is
 ```
 
-# Train Bicleaner:
+# Train Bicleaner
 
 The most commonly used command (and the one you probably want to use) is the following:
 
@@ -244,7 +272,9 @@ make -j all install
 
 ## tmxt
 [tmxt](https://github.com/sortiz/tmxt) is a tool that extract plain text parallel corpora from TMX files.
+
 ### Installation
+
 ```
 git clone http://github.com/sortiz/tmxt
 python3 -m pip install -r tmxt/requirements.txt
@@ -252,8 +282,11 @@ python3 -m pip install -r tmxt/requirements.txt
 Two tools are available: `tmxplore.py` (that determines the language codes available inside a TMX file) and  `tmxt.py`, that transforms the TMX to a tab-separated text file.
 
 ## Apertium
+
 [Apertium](https://github.com/apertium) is a platform for developing rule-based machine translation systems.  It can be useful to translate to a given language when you do  not have enough parallel text.
-###Installation
+
+### Installation
+
 In Ubuntu and other Debian-like operating systems:
 ```
 wget http://apertium.projectjj.com/apt/install-nightly.sh
@@ -266,10 +299,14 @@ sudo apt-get install apertium-LANGUAGE-PAIR
 For other systems, please read Apertium [documentation](http://wiki.apertium.org/wiki/Installation).
 
 ## Bifixer
+
 [Bifixer](https://github.com/bitextor/bifixer/) is a tool that fixes bitexts and tags near-duplicates for removal. It's useful to fix errors in our training corpus.
-###Installation
+
+### Installation
+
 ```
 git clone https://github.com/bitextor/bifixer.git
 python3.7 -m pip install -r bifixer/requirements.txt
 ```
  
+
