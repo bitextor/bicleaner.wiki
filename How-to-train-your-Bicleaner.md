@@ -47,7 +47,7 @@ Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 
 If you alrady have all the ingredients (training corpus, noisy corpora, dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry:  below we'll show you how to get them all.
 
-# Getting data
+# Data preparation
 
 ## Starting point: a parallel corpus
 
