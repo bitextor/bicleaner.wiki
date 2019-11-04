@@ -1,4 +1,7 @@
 # How to train your Bicleaner
+
+(For Bicleaner v0.13 and above)
+
 ## Content
 <!--ToC-->
 * [Intro](#intro)
