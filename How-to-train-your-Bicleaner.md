@@ -8,7 +8,6 @@
   * [Starting point: a parallel corpus](#starting-point-a-parallel-corpus)
   * [Probabilistic dictionaries](#probabilistic-dictionaries)
   * [Training corpus](#training-corpus)
-  * [Noisy corpora](#noisy-corpora)
 * [Train Bicleaner](#train-bicleaner)
 * [Bicleaning a corpus](#bicleaning-a-corpus)
 * [Software](#software)
@@ -37,8 +36,6 @@ Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 * A probabilistic dictionary for English->Icelandic (is_word en_word prob)
 * A probabilistic dictionary for Icelandic->English (en_word is_word prob)
 * A training corpus (ideally, around 100K of very clean en-is parallel sentences)
-* A noisy corpus for English
-* A noisy corpus for Icelandic
 
 ## What you will get
 * A English-Icelandic classifier
@@ -46,7 +43,7 @@ Let's assume you'd like to train a Bicleaner for English-Icelandic (en-is)
 * A character model for Icelandic
 * A yaml file with metadata
 
-If you already have all the ingredients (training corpus, noisy corpora, dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry: below we'll show you how to get them all.
+If you already have all the ingredients (training corpus and dictionaries) beforehand, you won't need to do anything else before running the training command. If not, don't worry: below we'll show you how to get them all.
 
 # Data preparation
 
@@ -167,14 +164,6 @@ Once you have an annotated version of your corpus, you can get the cleaner paral
 cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train.en-is
 ```
 
-## Noisy corpora
-
-If you have examples of noisy (monolingual) corpora for source and target, you can skip this part.
-If not, we noticed that building synthetic noise from the training corpus will provide quite good results when used to build the character language model.
-
-```
-cat train.en-is | cut -f1 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is.en
-cat train.en-is | cut -f2 | python3.6 bicleaner/utils/shuffle.py - > noisy.en-is.is
 ```
 
 # Train Bicleaner
@@ -191,7 +180,6 @@ trainingcorpus.en-is
 -g 50000 -w 50000 
 -m en-is.yaml
 --classifier_type random_forest
---noisy_examples_file_sl noisy.en-is.en --noisy_examples_file_tl noisy.en-is.is
 --lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is
 --lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is
 ```
