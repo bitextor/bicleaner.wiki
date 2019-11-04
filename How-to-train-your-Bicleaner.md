@@ -167,7 +167,6 @@ Once you have an annotated version of your corpus, you can get the cleaner paral
 cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train.en-is
 ```
 
-```
 
 # Train Bicleaner
 
@@ -227,6 +226,7 @@ make -j all install
 
 ## Mgiza 
 [Mgiza](https://github.com/moses-smt/mgiza)  is a word alignment tool, that we use to build probabilistic dictionaries.
+
  ### Installation
 ```
 git clone https://github.com/moses-smt/mgiza.git
@@ -239,6 +239,7 @@ export PATH=$PATH:/your/path/here/mgiza/mgizapp/bin
 
 ## Moses
 [Moses](https://github.com/moses-smt/mosesdecoder) is a statistical machine translation system. We use it for tokenization and (together with Mgiza) for probabilistic dictionary building.
+
  ### Installation
 
 ```
