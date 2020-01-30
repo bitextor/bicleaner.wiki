@@ -164,7 +164,7 @@ If language-related annotations are high (`c_different_language`,  `c_reliable_l
 Once you have an annotated version of your corpus, you can get the cleaner parallel sentences and use these as a training corpus (100K sentences is a good number):
 
 ```
-cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train.en-is
+cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > trainingcorpus.en-is
 ```
 
 
