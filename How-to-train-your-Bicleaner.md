@@ -150,7 +150,7 @@ python3.7 bifixer/bifixer/bifixer.py --scol 1 --tcol 2 --ignore_duplicates corpu
 Then, apply the hardrules:
 
 ```
-python3.7 bicleaner/bicleaner/bicleaner_hardrules.py corpus.en-is.bifixed corpus.en-is.annotated -s en -t is --scol 1 --tcol 2 --annotated_output
+python3.7 bicleaner/bicleaner/bicleaner_hardrules.py corpus.en-is.bifixed corpus.en-is.annotated -s en -t is --scol 1 --tcol 2 --annotated_output --disable_lm_filter
 ```
 
 If any of your source or target languages is easily mistaken with other similar languages (for example, Norwegian and Danish, Galician and Portuguese...), you may need to use the `--disable_lang_ident` when running Hardrules. You can detect if this is happening by running:
@@ -173,17 +173,17 @@ cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train
 The most commonly used command (and the one you probably want to use) is the following:
 
 ```
-python3.7 bicleaner/bicleaner_train.py 
-trainingcorpus.en-is 
---treat_oovs --normalize_by_length
--s en -t is
--d dict-en.gz -D dict-is.gz
--b 1000 -c en-is.classifier
--g 50000 -w 50000 
--m en-is.yaml
---classifier_type random_forest
---lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is
---lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is
+python3.7 bicleaner/bicleaner_train.py \
+trainingcorpus.en-is \
+--treat_oovs --normalize_by_length \
+-s en -t is \
+-d dict-en.gz -D dict-is.gz \
+-b 1000 -c en-is.classifier \
+-g 50000 -w 50000 \
+-m en-is.yaml \
+--classifier_type random_forest \
+--lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is \
+--lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is 
 ```
 Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#parameters-1) all the available options and choose those that are the most useful for you.
 
