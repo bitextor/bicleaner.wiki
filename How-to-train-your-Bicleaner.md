@@ -92,8 +92,8 @@ cat  bigcorpus.en-is| cut -f2 > bigcorpus.en-is.is
 moses/tokenizer/tokenizer.perl -l en < bigcorpus.en-is.en > bigcorpus.en-is.tok.en
 moses/tokenizer/tokenizer.perl -l is < bigcorpus.en-is.is > bigcorpus.en-is.tok.is
 
-sed 's/[[:upper:]]*/\L&/' < bigcorpus.en-is.tok.en > bigcorpus.en-is.tok.low.en
-sed 's/[[:upper:]]*/\L&/' < bigcorpus.en-is.tok.is > bigcorpus.en-is.tok.low.is
+sed 's/[[:upper:]]*/\L&/g' < bigcorpus.en-is.tok.en > bigcorpus.en-is.tok.low.en
+sed 's/[[:upper:]]*/\L&/g' < bigcorpus.en-is.tok.is > bigcorpus.en-is.tok.low.is
 
 mv bigcorpus.en-is.tok.low.en bigcorpus.en-is.clean.en
 mv bigcorpus.en-is.tok.low.is bigcorpus.en-is.clean.is
