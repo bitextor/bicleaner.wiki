@@ -59,7 +59,7 @@ Good news: You can build everything needed to train Bicleaner from a single para
 * If you have TMXs, you can convert them to plain text by using `tmxt`:
 
 ```
-python3 tmxt/tmxt.py --codelist en,is smallcorpus.en-is.tmx smallcorpus.en-is.txt
+python3.7 tmxt/tmxt.py --codelist en,is smallcorpus.en-is.tmx smallcorpus.en-is.txt
 ```
 
 * If your corpora happens to be pre-tokenized (it happens sometimes when downloading from Opus), you need to detokenize:
@@ -206,19 +206,19 @@ After running Bicleaner, you'll have a new file (`testcorpus.en-is.classified`),
 ### Installation
 Bicleaner works with Python3.6+ and can be installed with `pip`:
 ```
-python3.6 -m pip install bicleaner
+python3.7 -m pip install bicleaner
 ```
 You can also download it from github :
 ```
 git clone https://github.com/bitextor/bicleaner
 cd bicleaner
-python3.6 -m pip install -r requirements 
+python3.7 -m pip install -r requirements 
 ```
 It also requires [KenLM](https://github.com/kpu/kenlm) with support for 7-gram language models:
 ```
 git clone https://github.com/kpu/kenlm
 cd kenlm
-python3.6 -m pip install . --install-option="--max_order 7"
+python3.7 -m pip install . --install-option="--max_order 7"
 cd build
 cmake .. -DKENLM_MAX_ORDER=7 -DCMAKE_INSTALL_PREFIX:PATH=/your/prefix/path
 make -j all install
@@ -257,7 +257,7 @@ We use [KenLM](https://github.com/kpu/kenlm) to build the character language mod
 ```
 git clone https://github.com/kpu/kenlm
 cd kenlm
-python3.6 -m pip install . --install-option="--max_order 7"
+python3.7 -m pip install . --install-option="--max_order 7"
 cd build
 cmake .. -DKENLM_MAX_ORDER=7 -DCMAKE_INSTALL_PREFIX:PATH=/your/python/env/path/here/
 make -j all install
@@ -270,7 +270,7 @@ make -j all install
 
 ```
 git clone http://github.com/sortiz/tmxt
-python3 -m pip install -r tmxt/requirements.txt
+python3.7 -m pip install -r tmxt/requirements.txt
 ```
 Two tools are available: `tmxplore.py` (that determines the language codes available inside a TMX file) and  `tmxt.py`, that transforms the TMX to a tab-separated text file.
 
