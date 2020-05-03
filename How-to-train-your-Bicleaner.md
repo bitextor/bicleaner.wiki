@@ -139,6 +139,8 @@ python3.7 bicleaner/utils/dict_pruner.py lex.e2f dict-en.gz -n 10 -g
 python3.7 bicleaner/utils/dict_pruner.py lex.f2e dict-is.gz -n 10 -g 
 ```
 
+Please note that both target and source words in probabilistic bilingual dictionaries must be single words.
+
 ## Training corpus
 If you have a super clean parallel corpus, containing around 100K parallel sentences, you can skip this part. 
 If not, you can build a cleaner corpus from a not-so-clean parallel corpus by using Bifixer and the Bicleaner Hardrules.
