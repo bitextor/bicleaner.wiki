@@ -77,7 +77,7 @@ paste smallcorpus.en-is.is  smallcorpus.en-is.detok.is > smallcorpus.en-is
 ```
 cut -f1 corpus.en-sv > corpus.en-sv.en
 cut -f2 corpus.en-sv > corpus.en-sv.sv
-cat corpus.en-sv.sv | awk '{print $0"."}' | apertium swe-isl -u  | awk '{print substr($0, 1, length($0)-1)}'  > corpus.en-is.is
+cat corpus.en-sv.sv | awk '{print $0"."}' |  apertium-destxt -i | apertium -f none -u swe-isl | apertium-retxt > corpus.en-is.is
 paste corpus.en-sv.en corpus.en-is.is > corpus.en-is
 ```
 
