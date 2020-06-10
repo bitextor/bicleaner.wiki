@@ -89,8 +89,8 @@ For this, you need a parallel corpus of several million of sentences. First, tok
 cat  bigcorpus.en-is| cut -f1 > bigcorpus.en-is.en
 cat  bigcorpus.en-is| cut -f2 > bigcorpus.en-is.is
 
-moses/tokenizer/tokenizer.perl -l en -x < bigcorpus.en-is.en > bigcorpus.en-is.tok.en
-moses/tokenizer/tokenizer.perl -l is -x < bigcorpus.en-is.is > bigcorpus.en-is.tok.is
+moses/tokenizer/tokenizer.perl -l en -no-escape < bigcorpus.en-is.en > bigcorpus.en-is.tok.en
+moses/tokenizer/tokenizer.perl -l is -no-escape < bigcorpus.en-is.is > bigcorpus.en-is.tok.is
 
 sed 's/[[:upper:]]*/\L&/g' < bigcorpus.en-is.tok.en > bigcorpus.en-is.tok.low.en
 sed 's/[[:upper:]]*/\L&/g' < bigcorpus.en-is.tok.is > bigcorpus.en-is.tok.low.is
