@@ -10,7 +10,7 @@
 * [Data preparation](#data-preparation)
   * [Starting point: a parallel corpus](#starting-point-a-parallel-corpus)
   * [Probabilistic dictionaries](#probabilistic-dictionaries)
-  * [Word frequency files](#ord-frequency-files)
+  * [Word frequency files](#word-frequency-files)
   * [Porn-annotated monolingual corpus](#porn-annotated-monolingual-dataset)
   * [Training corpus](#training-corpus)
 * [Train Bicleaner](#train-bicleaner)
