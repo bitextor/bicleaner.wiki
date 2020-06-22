@@ -162,8 +162,8 @@ freq2 word2
 To build them, you just need to count the numbers of times a given words appears in a corpus. For this,you need a big monolingual corpus for each source language and target language. The simplest way is to reuse the `bigcorpus.en-is` from the step before:
 
 ```
-cut -f1 bigcorpus.en-is | moses/tokenizer/tokenizer.perl -l en -no-escape | awk '{print tolower($0)}' | tr ' ' '\n' | sort | uniq -c | grep -v ''[[:space:]]*1' | gzip > wordfreq-en.gz
-cut -f2 bigcorpus.en-is | moses/tokenizer/tokenizer.perl -l is -no-escape | awk '{print tolower($0)}' | tr ' ' '\n' | sort | uniq -c | grep -v ''[[:space:]]*1' | gzip > wordfreq-is.gz
+cut -f1 bigcorpus.en-is | moses/tokenizer/tokenizer.perl -l en -no-escape | awk '{print tolower($0)}' | tr ' ' '\n' | sort | uniq -c | grep -v "[[:space:]]*1" | gzip > wordfreq-en.gz
+cut -f2 bigcorpus.en-is | moses/tokenizer/tokenizer.perl -l is -no-escape | awk '{print tolower($0)}' | tr ' ' '\n' | sort | uniq -c | grep -v "[[:space:]]*1" | gzip > wordfreq-is.gz
 ```
 Remember to tokenize with the same method you use in the rest of the process!
 
