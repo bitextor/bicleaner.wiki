@@ -225,7 +225,7 @@ trainingcorpus.en-is \
 ```
 Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#parameters-1) all the available options and choose those that are the most useful for you.
 
-**Tip**: If you plan to distribute your 'language pack', you'll want to modify `en-is.yaml` to use relative paths instead of absolute.
+**Tip**: If you plan to distribute your 'language pack', you'll want to add the flag `--relative_paths` to use relative paths instead of absolute in the yaml file.
 
 #  Bicleaning a corpus:
 At this point, you probably want to try your freshly trained Bicleaner to clean an actual corpus. Just run:
