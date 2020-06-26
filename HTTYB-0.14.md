@@ -218,7 +218,6 @@ trainingcorpus.en-is \
 -d dict-en.gz -D dict-is.gz \
 -b 1000 -c en-is.classifier \
 -f wordfreq-en.gz -F wordfreq-is.gz \
--g 50000 -w 50000 \
 -m en-is.yaml \
 --lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is \
 --lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is 
