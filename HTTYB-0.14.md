@@ -65,13 +65,13 @@ Good news: You can build everything needed to train Bicleaner from a single para
 
 * If you have TMXs, you can convert them to plain text by using `tmxt`:
 
-```
+```bash
 python3.7 tmxt/tmxt.py --codelist en,is smallcorpus.en-is.tmx smallcorpus.en-is.txt
 ```
 
 * If your corpora happens to be pre-tokenized (it happens sometimes when downloading from Opus), you need to detokenize:
 
-```
+```bash
 cut -f1 smallcorpus.en-is.txt > smallcorpus.en-is.en
 cut -f2 smallcorpus.en-is.txt > smallcorpus.en-is.is
 moses/tokenizer/detokenizer.perl -l en < smallcorpus.en-is.en > smallcorpus.en-is.detok.en
@@ -81,7 +81,7 @@ paste smallcorpus.en-is.is  smallcorpus.en-is.detok.is > smallcorpus.en-is
 
 * If you do not have enough sentences in your source or target languages, you can try translating from another language by using [Apertium](https://github.com/apertium). For example, if you want to translate an English-Swedish corpus for English-Icelandic:
 
-```
+```bash
 cut -f1 corpus.en-sv > corpus.en-sv.en
 cut -f2 corpus.en-sv > corpus.en-sv.sv
 cat corpus.en-sv.sv | apertium-destxt -i | apertium -f none -u swe-isl | apertium-retxt > corpus.en-is.is
@@ -92,7 +92,7 @@ paste corpus.en-sv.en corpus.en-is.is > corpus.en-is
 
 For this, you need a parallel corpus of several million of sentences. You want to have a broad vocabulary in this corpus, so it is a good option to mix smaller corpora from different domains, until you get around 10 million parallel sentences. Then, tokenize and _lowerize_ the  corpus:
 
-```
+```bash
 cat  bigcorpus.en-is| cut -f1 > bigcorpus.en-is.en
 cat  bigcorpus.en-is| cut -f2 > bigcorpus.en-is.is
 
@@ -108,7 +108,7 @@ mv bigcorpus.en-is.tok.low.is bigcorpus.en-is.clean.is
 
 And then, build the probabilistic dictionaries:
 
-```
+```bash
 mosesdecoder/scripts/training/train-model.perl --alignment grow-diag-final-and --root-dir /your/working/directory  --corpus bigcorpus.en-is.clean -e en  -f is --mgiza -mgiza-cpus=16 --parallel --first-step 1 --last-step 4 --external-bin-dir /your/path/here/mgiza/mgizapp/bin/
 ```
 
@@ -134,14 +134,14 @@ rediscover verðskuldið 0.1250000
 
 At this point, you could just gzip your dictionaries:
 
-```
+```bash
 gzip lex.e2f -c > dict-en.gz
 gzip lex.f2e -c > dict-is.gz
 ```
 and you'll have the required two probabilistic dictionaries fully compatible with Bicleaner, but we recommend to prune them to remove very uncommon dictionary entries (for example, those whose probability is less than 10  times lower than the maximum one).
 
 
-```
+```bash
 python3.7 bicleaner/utils/dict_pruner.py lex.e2f dict-en.gz -n 10 -g 
 python3.7 bicleaner/utils/dict_pruner.py lex.f2e dict-is.gz -n 10 -g 
 ```
@@ -161,14 +161,14 @@ freq2 word2
 ```
 To build them, you just need to count the numbers of times a given words appears in a corpus. For this,you need a big monolingual corpus for each source language and target language. The simplest way is to reuse the `bigcorpus.en-is` from the step before:
 
-```
+```bash
 $ cut -f1 bigcorpus.en-is \
     | sacremoses -l en tokenize -x \
     | awk '{print tolower($0)}' \
     | tr ' ' '\n' \
     | LC_ALL=C sort | uniq -c \
     | LC_ALL=C sort -nr \ \
-    | grep -v '[[:space:]]*1' \
+    | grep -v "[[:space:]]*1" \
     | gzip > wordfreq-en.gz
 $ cut -f1 bigcorpus.en-is \
     | sacremoses -l is tokenize -x \
@@ -176,7 +176,7 @@ $ cut -f1 bigcorpus.en-is \
     | tr ' ' '\n' \
     | LC_ALL=C sort | uniq -c \
     | LC_ALL=C sort -nr \ \
-    | grep -v '[[:space:]]*1' \
+    | grep -v "[[:space:]]*1" \
     | gzip > wordfreq-is.gz
 ```
 Remember to tokenize with the same method you use in the rest of the process!
@@ -196,18 +196,18 @@ If you have a super clean parallel corpus, containing around 100K parallel sente
 If not, you can build a cleaner corpus from a not-so-clean parallel corpus by using Bifixer and the Bicleaner Hardrules.
 
 First, apply Bifixer:
-```
+```bash
 python3.7 bifixer/bifixer/bifixer.py --scol 1 --tcol 2 --ignore_duplicates corpus.en-is corpus.en-is.bifixed en is
 ```
 Then, apply the hardrules:
 
-```
+```bash
 python3.7 bicleaner/bicleaner/bicleaner_hardrules.py corpus.en-is.bifixed corpus.en-is.annotated -s en -t is --scol 1 --tcol 2 --annotated_output --disable_lm_filter --disable_porn_removal
 ```
 
 If any of your source or target languages is easily mistaken with other similar languages (for example, Norwegian and Danish, Galician and Portuguese...), you may need to use the `--disable_lang_ident` when running Hardrules. You can detect if this is happening by running:
 
-```
+```bash
 cat corpus.en-is.annotated | awk -F'\t' '{print $4}' | sort | uniq -c | sort -nr
 ```
 
@@ -215,7 +215,7 @@ If language-related annotations are high (`c_different_language`,  `c_reliable_l
 
 Once you have an annotated version of your corpus, you can get the cleaner parallel sentences and use these as a training corpus (100K sentences is a good number):
 
-```
+```bash
 cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > trainingcorpus.en-is
 ```
 
@@ -224,18 +224,18 @@ cat corpus.en-is.annotated  | grep "keep$" |  shuf -n 100000 | cut -f1,2 > train
 
 The most commonly used command (and the one you probably want to use) is the following:
 
-```
+```bash
 python3.7 bicleaner/bicleaner_train.py \
-trainingcorpus.en-is \
---normalize_by_length \
--s en -t is \
--d dict-en.gz -D dict-is.gz \
--b 1000 -c en-is.classifier \
--f wordfreq-en.gz -F wordfreq-is.gz \
--m en-is.yaml \
---lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is \
---lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is 
---porn_removal_train porn-annotated.txt.en  --porn_removal_file porn-model.en
+    trainingcorpus.en-is \
+    --normalize_by_length \
+    -s en -t is \
+    -d dict-en.gz -D dict-is.gz \
+    -b 1000 -c en-is.classifier \
+    -f wordfreq-en.gz -F wordfreq-is.gz \
+    -m en-is.yaml \
+    --lm_training_file_sl lmtrain.en-is.en --lm_training_file_tl lmtrain.en-is.is \
+    --lm_file_sl model.en-is.en  --lm_file_tl model.en-is.is 
+    --porn_removal_train porn-annotated.txt.en  --porn_removal_file porn-model.en
 ```
 Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#parameters-1) all the available options and choose those that are the most useful for you.
 
@@ -244,7 +244,7 @@ Remember to check in the [Readme](https://github.com/bitextor/bicleaner/#paramet
 #  Bicleaning a corpus:
 At this point, you probably want to try your freshly trained Bicleaner to clean an actual corpus. Just run:
 
-```
+```bash
 python3.7 bicleaner/bicleaner/bicleaner_classifier_full.py testcorpus.en-is testcorpus.en-is.classified en-is.yaml --scol 1 --tcol 2
 ```
 
@@ -257,17 +257,17 @@ After running Bicleaner, you'll have a new file (`testcorpus.en-is.classified`),
 
 ### Installation
 Bicleaner works with Python3.6+ and can be installed with `pip`:
-```
+```bash
 python3.7 -m pip install bicleaner
 ```
 You can also download it from github :
-```
+```bash
 git clone https://github.com/bitextor/bicleaner
 cd bicleaner
 python3.7 -m pip install -r requirements 
 ```
 It also requires [KenLM](https://github.com/kpu/kenlm) with support for 7-gram language models:
-```
+```bash
 git clone https://github.com/kpu/kenlm
 cd kenlm
 python3.7 -m pip install . --install-option="--max_order 7"
@@ -280,7 +280,7 @@ make -j all install
 [Mgiza](https://github.com/moses-smt/mgiza)  is a word alignment tool, that we use to build probabilistic dictionaries.
 
  ### Installation
-```
+```bash
 git clone https://github.com/moses-smt/mgiza.git
 cd mgiza/mgizapp
 cmake .
@@ -294,7 +294,7 @@ export PATH=$PATH:/your/path/here/mgiza/mgizapp/bin
 
  ### Installation
 
-```
+```bash
 git clone https://github.com/moses-smt/mosesdecoder.git
 cd mosesdecoder
 ./bjam -j32
@@ -306,7 +306,7 @@ cp /your/path/here/mgiza/experimental/alignment-enabled/MGIZA/scripts/merge_alig
 We use [KenLM](https://github.com/kpu/kenlm) to build the character language models needed in Bicleaner.
 ### Installation
 
-```
+```bash
 git clone https://github.com/kpu/kenlm
 cd kenlm
 python3.7 -m pip install . --install-option="--max_order 7"
@@ -320,7 +320,7 @@ make -j all install
 
 ### Installation
 
-```
+```bash
 git clone http://github.com/sortiz/tmxt
 python3.7 -m pip install -r tmxt/requirements.txt
 ```
@@ -333,7 +333,7 @@ Two tools are available: `tmxplore.py` (that determines the language codes avail
 ### Installation
 
 In Ubuntu and other Debian-like operating systems:
-```
+```bash
 wget http://apertium.projectjj.com/apt/install-nightly.sh
 sudo bash install-nightly.sh
 sudo apt-get update
@@ -349,7 +349,7 @@ For other systems, please read Apertium [documentation](http://wiki.apertium.org
 
 ### Installation
 
-```
+```bash
 git clone https://github.com/bitextor/bifixer.git
 python3.7 -m pip install -r bifixer/requirements.txt
 ```
