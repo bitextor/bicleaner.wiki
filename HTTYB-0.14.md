@@ -170,7 +170,7 @@ $ cut -f1 bigcorpus.en-is \
     | LC_ALL=C sort -nr \ \
     | grep -v "[[:space:]]*1" \
     | gzip > wordfreq-en.gz
-$ cut -f1 bigcorpus.en-is \
+$ cut -f2 bigcorpus.en-is \
     | sacremoses -l is tokenize -x \
     | awk '{print tolower($0)}' \
     | tr ' ' '\n' \
