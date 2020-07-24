@@ -187,10 +187,6 @@ An optional feature of Bicleaner since version 0.14 is filtering out sentences c
 
 In order to train this feature, an annotated dataset for porn must be provided, containing around 200K sentences. Each sentence must contain at the beginning the `__label__negative` or `__label__positive` according to FastText convention. It should be lowercased and tokenized.
 
-[to do: how to get this]
-
-[to do: distribute models?]
-
 ## Training corpus
 If you have a super clean parallel corpus, containing around 100K parallel sentences, you can skip this part. 
 If not, you can build a cleaner corpus from a not-so-clean parallel corpus by using Bifixer and the Bicleaner Hardrules.
