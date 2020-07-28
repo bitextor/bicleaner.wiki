@@ -204,12 +204,12 @@ cat bigcorpus.en | grep -iv "pornword1" | grep -iv "pornword2" | ... | grep -iv 
 Once you have obtained the positive and negative porn sentences, they need to be tokenized, and the label added:
 
 ```
-cat positive.en.txt | sacremoses -l en tokenize -x  \
-                    | LC_ALL=C sort | uniq  \
-                    | awk '{print "__label__positive "$0}' > positive.dedup.lower.tok.en.txt
-cat negative.en.txt | sacremoses -l en tokenize -x  \
-                    | LC_ALL=C sort | uniq  \
-                    | awk '{print "__label__negative "$0}' > negative.dedup.lower.tok.en.txt
+cat positive.lower.en.txt | sacremoses -l en tokenize -x  \
+                          | LC_ALL=C sort | uniq  \
+                          | awk '{print "__label__positive "$0}' > positive.dedup.lower.tok.en.txt
+cat negative.lower.en.txt | sacremoses -l en tokenize -x  \
+                          | LC_ALL=C sort | uniq  \
+                          | awk '{print "__label__negative "$0}' > negative.dedup.lower.tok.en.txt
 ```
 Finally, they just need to be joined in a single file:
 
