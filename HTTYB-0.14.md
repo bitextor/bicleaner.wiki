@@ -214,7 +214,7 @@ cat negative.lower.en.txt | sacremoses -l en tokenize -x  \
 Finally, they just need to be joined in a single file:
 
 ```
-cat positive.dedup.lower.tok.en.txt negative.dedup.lower.tok.en.txt | shuf >  porn-removal.txt.en
+cat positive.dedup.lower.tok.en.txt negative.dedup.lower.tok.en.txt | shuf >  porn-annotated.txt.en
 ```
 ## Training corpus
 If you have a super clean parallel corpus, containing around 100K parallel sentences, you can skip this part. 
