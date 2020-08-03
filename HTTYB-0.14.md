@@ -190,14 +190,12 @@ In order to train this feature, an annotated dataset for porn must be provided, 
 More elaborated strategies can be choosen but, for a naive approach, sentences containing "porny" words from the English side of your corpus can be selected by simply using `grep` (around 200K sentences is enough to train):
 ```
 cat bigcorpus.en | grep -i "pornword1" | grep -i "pornword2" | ... | grep -i "pornwordn"  \
-                 | awk '{if (toupper($0) != tolower($0)) print tolower($0);}' \
-                 | shuf -n 200000 > positive.lower.en.txt
+                 | awk '{if (toupper($0) != tolower($0)) print tolower($0);}'  > positive.lower.en.txt
 ```
 In the same fashion, "safe" negative examples can be extracted using inverse `grep`:
 ```
 cat bigcorpus.en | grep -iv "pornword1" | grep -iv "pornword2" | ... | grep -iv "pornwordn" \
-                 | awk '{if (toupper($0) != tolower($0)) print tolower($0);}' \
-                 |  shuf -n 200000 > negative.lower.en.txt
+                 | awk '{if (toupper($0) != tolower($0)) print tolower($0);}'  > negative.lower.en.txt
 ```
 (a small `awk` filter is added to avoid having sentences not containing alphabetic characters)
 
@@ -206,10 +204,10 @@ Once you have obtained the positive and negative porn sentences, they need to be
 ```
 cat positive.lower.en.txt | sacremoses -l en tokenize -x  \
                           | LC_ALL=C sort | uniq  \
-                          | awk '{print "__label__positive "$0}' > positive.dedup.lower.tok.en.txt
+                          | awk '{print "__label__positive "$0}'| shuf -n 200000 > positive.dedup.lower.tok.en.txt
 cat negative.lower.en.txt | sacremoses -l en tokenize -x  \
                           | LC_ALL=C sort | uniq  \
-                          | awk '{print "__label__negative "$0}' > negative.dedup.lower.tok.en.txt
+                          | awk '{print "__label__negative "$0}' | shuf -n 200000 > negative.dedup.lower.tok.en.txt
 ```
 Finally, they just need to be joined in a single file:
 
