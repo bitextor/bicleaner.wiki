@@ -175,7 +175,7 @@ $ cut -f2 bigcorpus.en-is \
     | awk '{print tolower($0)}' \
     | tr ' ' '\n' \
     | LC_ALL=C sort | uniq -c \
-    | LC_ALL=C sort -nr \ \
+    | LC_ALL=C sort -nr \
     | grep -v "[[:space:]]*1" \
     | gzip > wordfreq-is.gz
 ```
