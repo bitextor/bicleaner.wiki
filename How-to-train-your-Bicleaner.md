@@ -63,7 +63,7 @@ Good news: You can build everything needed to train Bicleaner from a single para
 
 * If you don't have a corpus large enough to build probabilistic dictionaries (a few million lines), you can download smaller corpora from [Opus](http://opus.nlpl.eu/) and `cat` them to get a larger one. 
 
-* If you have TMXs, you can convert them to plain text by using `tmxt`:
+* If you have TMXs, you can convert them to plain text by using [tmxt](https://github.com/sortiz/tmxt):
 
 ```bash
 python3.7 tmxt/tmxt.py --codelist en,is smallcorpus.en-is.tmx smallcorpus.en-is.txt
@@ -185,7 +185,7 @@ Remember to tokenize with the same method you use in the rest of the process!
 
 An optional feature of Bicleaner since version 0.14 is filtering out sentences containing porn. If you don't want to remove these kind of sentences, this dataset is not required.
 
-In order to train this feature, an annotated dataset for porn must be provided, containing around 200K sentences. Each sentence must contain at the beginning the `__label__negative` or `__label__positive` according to FastText convention. It should be lowercased and tokenized.
+In order to train this feature, an annotated dataset for porn must be provided, containing around 200K sentences. Each sentence must contain at the beginning the `__label__negative` or `__label__positive` according to [FastText](https://fasttext.cc/) convention. It should be lowercased and tokenized.
 
 More elaborated strategies can be choosen but, for a naive approach, sentences containing "porny" words from the English side of your corpus can be selected by simply using `grep` (around 200K sentences is enough to train):
 ```
@@ -216,7 +216,7 @@ cat positive.dedup.lower.tok.en.txt negative.dedup.lower.tok.en.txt | shuf >  po
 ```
 ## Training corpus
 If you have a super clean parallel corpus, containing around 100K parallel sentences, you can skip this part. 
-If not, you can build a cleaner corpus from a not-so-clean parallel corpus by using Bifixer and the Bicleaner Hardrules.
+If not, you can build a cleaner corpus from a not-so-clean parallel corpus by using [Bifixer](https://github.com/bitextor/bifixer) and the Bicleaner Hardrules.
 
 First, apply Bifixer:
 ```bash
