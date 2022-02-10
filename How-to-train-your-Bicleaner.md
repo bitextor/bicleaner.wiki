@@ -150,6 +150,8 @@ Please note that both target and source words in probabilistic bilingual diction
 
 Note also that the tokenization method you use for building probabilistic dictionaries must be the same you use when running Bicleaner.  By default, Bicleaner uses [Sacremoses](https://github.com/alvations/sacremoses) with the `escape=False`  option. This is equivalent to the `MosesTokenizer -no-escape` method showed in the example above. If any other tokenization methods are used, they must be explicitely indicated to Bicleaner by using the `-S SOURCE_TOKENIZER_COMMAND` and `-T TARGET_TOKENIZER_COMMAND` flags.
 
+There's room for improvement for the probabilistic dictionaries using the [method](https://github.com/bitextor/bicleaner/issues/66) by @jgcb00.
+
 ## Word frequency files
 
 Two word frequency file are needed to train, one for English and another one for Icelandic. The  format for this files is:
